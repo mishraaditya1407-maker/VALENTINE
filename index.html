@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Desktop block */
+.desktop{
+    display:none;
+    color:white;
+    font-size:22px;
+    text-align:center;
+    padding:20px;
+}
+
+/* Card */
+.card{
+    background:rgba(255,255,255,0.95);
+    padding:30px 20px;
+    border-radius:20px;
+    text-align:center;
+    width:85%;
+    max-width:350px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    animation:pop 1s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.7);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+h1{
+    color:#e6005c;
+    font-size:24px;
+    margin-bottom:25px;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    font-size:18px;
+    border-radius:12px;
+    border:none;
+}
+
+.yes{
+    background:#e6005c;
+    color:white;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(230,0,92,0.6);}
+    70%{box-shadow:0 0 0 18px rgba(230,0,92,0);}
+    100%{box-shadow:0 0 0 0 rgba(230,0,92,0);}
+}
+
+.no{
+    background:#ddd;
+    color:#777;
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);opacity:0;}
+    50%{opacity:1;}
+    100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Fireworks text */
+.firework{
+    position:fixed;
+    top:40%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:30px;
+    color:white;
+    text-align:center;
+    animation:zoom 2s ease infinite;
+}
+
+@keyframes zoom{
+    0%{transform:translate(-50%,-50%) scale(1);}
+    50%{transform:translate(-50%,-50%) scale(1.2);}
+    100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+/* Mobile only */
+@media(min-width:768px){
+    .card{display:none;}
+    .desktop{display:block;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="desktop">
+📱 Please open this on a mobile phone 💖
+</div>
+
+<div class="card">
+<h1>Gayatri 💕<br>Will you be my Valentine?</h1>
+
+<button class="btn yes" onclick="sayYes()">Yes 💖</button>
+<button class="btn no" disabled>No 😜</button>
+
+</div>
+
+<!-- Romantic Music -->
+<audio id="music" autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const phone = "917000648731"; // replace with your WhatsApp number
+
+function sayYes(){
+    document.body.innerHTML += `
+    <div class="firework">
+        🎆💖 Gayatri 💖🎆<br>
+        You are my Valentine!
+    </div>`;
+
+    setTimeout(()=>{
+        window.location.href =
+        `https://wa.me/${phone}?text=Gayatri%20💖%0AYou%20just%20made%20my%20Valentine's%20Day%20special%20🥰`;
+    },2500);
+}
+
+// floating hearts
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(16+Math.random()*20)+"px";
+    h.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+},500);
+</script>
+
+</body>
+</html>
